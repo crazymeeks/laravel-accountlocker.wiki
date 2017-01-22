@@ -11,11 +11,11 @@
 * Add this code in config/app.php under _providers_: **Crazymeeks\AccountLocker\AccountLockerServiceProvider::class,**
 * Add this code in config/app.php under _aliases_: **'AccountLocker' => Crazymeeks\AccountLocker\Facade\AccountLocker::class,**
 * Add these fields in your `users` table:  
-  Field name                 Data Type                  Default value
-  status                        int                          1  
-  login_attempts                int                          0  
-  lock_time_started            varchar(20)                   0  
-  end_lock_time                varchar(20)                   0  
+     Field name                 Data Type                  Default value  
+     status                        int                          1  
+     login_attempts                int                          0  
+     lock_time_started            varchar(20)                   0  
+     end_lock_time                varchar(20)                   0  
 
 You can set your own field name in config/accountlocker.php
 ### Usage
