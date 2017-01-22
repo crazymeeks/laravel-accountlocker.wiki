@@ -70,7 +70,7 @@ Example:
 to  
 `$this->aclocker->user_is('active', 'johndoe@gmail.com');`  
 
-Facade. You ca also use facade. Make sure you added **'AccountLocker' => Crazymeeks\AccountLocker\Facade\AccountLocker::class,** in alias of your config/app.php Then use AccountLocker; in your class.  
+**Facade.** You ca also use facade. Make sure you added **'AccountLocker' => Crazymeeks\AccountLocker\Facade\AccountLocker::class,** in alias of your config/app.php Then use AccountLocker; in your class.  
 Example:  
 
      use AccountLocker;  
