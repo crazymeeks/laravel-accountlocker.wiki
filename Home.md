@@ -5,7 +5,7 @@
 ### Installation
 * Open terminal and paste this code: `composer require crazymeeks/accountlocker dev-master`
 * If this command fails, add this line to autoload section of your composer.json: `"crazymeeks/accountlocker": "dev-master"`
-* Publish the configuration: **php artisan vendor:publish**. This command will create file in config called `accountlocker.php`
+* Publish the configuration: `php artisan vendor:publish`. This command will create file in config called `accountlocker.php`
 
 ### Configuration
 * Add this code in config/app.php under `_providers_`: `Crazymeeks\AccountLocker\AccountLockerServiceProvider::class,`
@@ -19,7 +19,7 @@
 
 You can set your own field name in config/accountlocker.php
 ### Usage
-Dependency Injection  
+**Dependency Injection**  
 
     <?php namespace App\Http\Controllers;
 
