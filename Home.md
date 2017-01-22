@@ -64,7 +64,8 @@ to
 
 Facade. You ca also use facade. Make sure you added **'AccountLocker' => Crazymeeks\AccountLocker\Facade\AccountLocker::class,** in alias of your config/app.php Then use AccountLocker; in your class.  
 Example:  
-     use AccountLocker;
+
+     use AccountLocker;  
 
      public function postLogin(Request $request){
               AccountLocker::addAttempts($request);
