@@ -3,13 +3,13 @@
 * PHP 5.4+
 
 ### Installation
-* Open terminal and paste this code: **composer require crazymeeks/accountlocker dev-master**
-* If this command fails, add this line to autoload section of your composer.json: **"crazymeeks/accountlocker": "dev-master"**
+* Open terminal and paste this code: `composer require crazymeeks/accountlocker dev-master`
+* If this command fails, add this line to autoload section of your composer.json: `"crazymeeks/accountlocker": "dev-master"`
 * Publish the configuration: **php artisan vendor:publish**. This command will create file in config called `accountlocker.php`
 
 ### Configuration
-* Add this code in config/app.php under _providers_: **Crazymeeks\AccountLocker\AccountLockerServiceProvider::class,**
-* Add this code in config/app.php under _aliases_: **'AccountLocker' => Crazymeeks\AccountLocker\Facade\AccountLocker::class,**
+* Add this code in config/app.php under `_providers_`: `Crazymeeks\AccountLocker\AccountLockerServiceProvider::class,`
+* Add this code in config/app.php under `_aliases_`: `'AccountLocker' => Crazymeeks\AccountLocker\Facade\AccountLocker::class,`
 * Add these fields in your `users` table:  
      `Field name`                 `Data Type`                  `Default value`  
      `status`                        `int`                          `1`  
@@ -70,7 +70,7 @@ Example:
 to  
 `$this->aclocker->user_is('active', 'johndoe@gmail.com');`  
 
-**Facade.** You ca also use facade. Make sure you added **'AccountLocker' => Crazymeeks\AccountLocker\Facade\AccountLocker::class,** in alias of your config/app.php Then use AccountLocker; in your class.  
+**Facade.** You ca also use facade. Make sure you added `'AccountLocker' => Crazymeeks\AccountLocker\Facade\AccountLocker::class,` in alias of your config/app.php Then use AccountLocker; in your class.  
 Example:  
 
      use AccountLocker;  
