@@ -65,6 +65,7 @@ Dependency Injection
 `$this->aclocker->user_is('active', $request);`  // check user account status. Options are active, inactive, locked, deleted  
 `$this->aclocker->lock($request);` // to lock the user  
 
+Example:  
 `$this->aclocker->user_is('active', $request);`  
 to  
 `$this->aclocker->user_is('active', 'johndoe@gmail.com');`  
