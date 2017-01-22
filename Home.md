@@ -14,11 +14,11 @@
 ### Usage
 Dependency Injection  
 
-<?php namespace App\Http\Controllers;
+    <?php namespace App\Http\Controllers;
 
-use Crazymeeks\AccountLocker\AccountLocker;
+    use Crazymeeks\AccountLocker\AccountLocker;
 
-class LoginController extends Controller{
+    class LoginController extends Controller{
      protected $acloker;
      // Constructor Injection
      public function __construct(AccountLocker $aclocker){
@@ -48,4 +48,4 @@ class LoginController extends Controller{
            }catch(\Crazymeeks\AccountLocker\Exceptions\UserNotFoundException $e){
                  return response()->json(['user not found'], $e->getStatusCode());
            }
-}
+     }
