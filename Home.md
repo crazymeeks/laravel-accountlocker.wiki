@@ -29,7 +29,7 @@ Dependency Injection
      public function postLogin(Request $request){
            try{
                  // check user account status
-                 if($this->aclocker->user_is('locked')){
+                 if($this->aclocker->user_is('locked', $request)){
                       return response()->json(['User is still lock'], 423);
                  }
                  // your code here if login failed/account mismatch. Replace this code with your actual code
@@ -37,11 +37,10 @@ Dependency Injection
                       // count the number of login attempts
                       $this->aclocker->addAttempts($request);
                  }else{
-                    // successful login, reset the user status and login attempts
-                    $this->aclocker->reset($request);
+                     // successful login, reset the user status and login attempts
+                     // and continue
+                     $this->aclocker->reset($request);
                  }
- 
-
            }catch(\Crazymeeks\AccountLocker\Exceptions\ParameterCannotBeNullException $e){
                  return response()->json(['Invalid parameter.'], $e->getStatusCode());
            }catch(\Crazymeeks\AccountLocker\Exceptions\CannotLockUserException $e){
@@ -53,4 +52,12 @@ Dependency Injection
            }
      }
 
+You can also pass the user's email in replacement of variable $request in these methods:  
+$this->aclocker->reset($request);  
+$this->aclocker->addAttempts($request);  
+$this->aclocker->user_is('active', $request);  
+$this->aclocker->lock($request);
 
+`$this->aclocker->user_is('active', $request);`
+to  
+`$this->aclocker->user_is('active', 'johndoe@gmail.com');`
