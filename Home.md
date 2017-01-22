@@ -59,7 +59,7 @@ Dependency Injection
            }
      }
 
-You can also pass the user's email in replacement of variable $request in these methods:  
+> You can also pass the user's email in replacement of variable $request in these methods:  
 `$this->aclocker->reset($request);`  // user status  
 `$this->aclocker->addAttempts($request);`  count the failed login attempts  
 `$this->aclocker->user_is('active', $request);`  // check user account status. Options are active, inactive, locked, deleted  
