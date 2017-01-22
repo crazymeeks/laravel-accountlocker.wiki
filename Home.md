@@ -8,8 +8,8 @@
 * Publish the configuration: `php artisan vendor:publish`. This command will create file in config called `accountlocker.php`
 
 ### Configuration
-* Add this code in config/app.php under `_providers_`: `Crazymeeks\AccountLocker\AccountLockerServiceProvider::class,`
-* Add this code in config/app.php under `_aliases_`: `'AccountLocker' => Crazymeeks\AccountLocker\Facade\AccountLocker::class,`
+* Add this code in config/app.php under `providers`: `Crazymeeks\AccountLocker\AccountLockerServiceProvider::class,`
+* Add this code in config/app.php under `aliases`: `'AccountLocker' => Crazymeeks\AccountLocker\Facade\AccountLocker::class,`
 * Add these fields in your `users` table:  
      `Field name`                 `Data Type`                  `Default value`  
      `status`                        `int`                          `1`  
