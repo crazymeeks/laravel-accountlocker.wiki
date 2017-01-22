@@ -53,11 +53,13 @@ Dependency Injection
      }
 
 You can also pass the user's email in replacement of variable $request in these methods:  
-$this->aclocker->reset($request);  
-$this->aclocker->addAttempts($request);  
-$this->aclocker->user_is('active', $request);  
-$this->aclocker->lock($request);
+$this->aclocker->reset($request);  // user status
+$this->aclocker->addAttempts($request);  count the failed login attempts
+$this->aclocker->user_is('active', $request);  // check user account status. Options are active, inactive, locked, deleted
+$this->aclocker->lock($request); // to lock the user
 
 `$this->aclocker->user_is('active', $request);`  
 to  
-`$this->aclocker->user_is('active', 'johndoe@gmail.com');`
+`$this->aclocker->user_is('active', 'johndoe@gmail.com');`  
+
+Facade. You ca also use facade. Make sure you added **'AccountLocker' => Crazymeeks\AccountLocker\Facade\AccountLocker::class,** in alias of your config/app.php
