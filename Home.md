@@ -62,4 +62,4 @@ $this->aclocker->lock($request); // to lock the user
 to  
 `$this->aclocker->user_is('active', 'johndoe@gmail.com');`  
 
-Facade. You ca also use facade. Make sure you added **'AccountLocker' => Crazymeeks\AccountLocker\Facade\AccountLocker::class,** in alias of your config/app.php
+Facade. You ca also use facade. Make sure you added **'AccountLocker' => Crazymeeks\AccountLocker\Facade\AccountLocker::class,** in alias of your config/app.php The use AccountLocker; in your class
