@@ -30,7 +30,7 @@ Dependency Injection
            try{
                  // check user account status
                  if($this->aclocker->user_is('locked')){
-                      return response()->json(['User is locked'], 423);
+                      return response()->json(['User is still lock'], 423);
                  }
                  // your code here if login failed/account mismatch. Replace this code with your actual code
                  if($login_failed){
@@ -49,3 +49,5 @@ Dependency Injection
                  return response()->json(['user not found'], $e->getStatusCode());
            }
      }
+
+
