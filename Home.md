@@ -36,6 +36,9 @@ Dependency Injection
                  if($login_failed){
                       // count the number of login attempts
                       $this->aclocker->addAttempts($request);
+                 }else{
+                    // successful login, reset the user status and login attempts
+                    $this->aclocker->reset($request);
                  }
  
 
