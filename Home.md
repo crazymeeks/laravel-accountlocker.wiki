@@ -13,3 +13,39 @@
 
 ### Usage
 Dependency Injection  
+
+<?php namespace App\Http\Controllers;
+
+use Crazymeeks\AccountLocker\AccountLocker;
+
+class LoginController extends Controller{
+     protected $acloker;
+     // Constructor Injection
+     public function __construct(AccountLocker $aclocker){
+          $this->aclocker = $aclocker;
+     }
+
+
+     public function postLogin(Request $request){
+           try{
+                 // check user account status
+                 if($this->aclocker->user_is('locked')){
+                      return response()->json(['User is locked'], 423);
+                 }
+                 // your code here if login failed/account mismatch. Replace this code with your actual code
+                 if($login_failed){
+                      // count the number of login attempts
+                      $this->aclocker->addAttempts($request);
+                 }
+ 
+
+           }catch(\Crazymeeks\AccountLocker\Exceptions\ParameterCannotBeNullException $e){
+                 return response()->json(['Invalid parameter.'], $e->getStatusCode());
+           }catch(\Crazymeeks\AccountLocker\Exceptions\CannotLockUserException $e){
+                 return response()->json(['Error while trying to lock the user. Please try again.'], $e->getStatusCode());
+           }catch(\Crazymeeks\AccountLocker\Exceptions\FieldNotFoundException $e){
+                 return response()->json(['status field in your table not found'], $e->getStatusCode());
+           }catch(\Crazymeeks\AccountLocker\Exceptions\UserNotFoundException $e){
+                 return response()->json(['user not found'], $e->getStatusCode());
+           }
+}
