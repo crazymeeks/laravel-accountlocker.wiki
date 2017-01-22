@@ -58,6 +58,6 @@ $this->aclocker->addAttempts($request);
 $this->aclocker->user_is('active', $request);  
 $this->aclocker->lock($request);
 
-`$this->aclocker->user_is('active', $request);`
+`$this->aclocker->user_is('active', $request);`  
 to  
 `$this->aclocker->user_is('active', 'johndoe@gmail.com');`
