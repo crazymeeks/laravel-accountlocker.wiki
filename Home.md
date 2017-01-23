@@ -15,7 +15,8 @@
      `login_attempts`                `int`                          `0`  
      `lock_time_started`            `varchar(20)`                   `0`  
      `end_lock_time`                `varchar(20)`                   `0`  
-* Publish the configuration: `php artisan vendor:publish`. This command will create file in config called `accountlocker.php`
+* Publish the configuration: php artisan vendor:publish. This command will create file in config called accountlocker.php
+
 You can set your own field name in config/accountlocker.php
 ### Usage
 **Dependency Injection**  
