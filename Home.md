@@ -63,12 +63,20 @@ You can set your own field name in config/accountlocker.php
 `$this->aclocker->reset($request);`  // user status  
 `$this->aclocker->addAttempts($request);`  count the failed login attempts  
 `$this->aclocker->user_is('active', $request);`  // check user account status. Options are active, inactive, locked, deleted  
-`$this->aclocker->lock($request);` // to lock the user  
-
 Example:  
 `$this->aclocker->user_is('active', $request);`  
 to  
 `$this->aclocker->user_is('active', 'johndoe@gmail.com');`  
+  
+`$this->aclocker->lock($request);` // to lock the user  
+**Note:**  
+You can also add 2nd parameter to lock() method. The second parameter should be the role name(i.e role of authorized user).  
+This is useful if e.g superadmin manually lock the account of account.  
+**Example:**  
+// This indicates that the superadmin will manually lock the user  
+`$this->aclocker->lock($request, 'superadmin');`  
+  
+If you want other user to lock the account, you should add them in `config/accountlocker.php` in `canlockedby` key of the array.  
 
 **Facade.** You ca also use facade. Make sure you added `'AccountLocker' => Crazymeeks\AccountLocker\Facade\AccountLocker::class,` in alias of your config/app.php Then use AccountLocker; in your class.  
 Example:  
