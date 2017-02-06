@@ -44,6 +44,12 @@ You can set your own field name in config/accountlocker.php
                       // count the number of login attempts
                       $this->aclocker->addAttempts($request);
                  }else{
+                     // You might want also to check if the user is inactive
+                     // before allowing them to login
+                     if($this->aclocker->user_is('inactive')){
+                          return response()->json(['Sorry, you account is inactive.'], 401);
+                     }
+
                      // successful login, reset the user status and login attempts
                      // and continue
                      $this->aclocker->reset($request);
