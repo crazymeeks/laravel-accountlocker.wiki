@@ -9,12 +9,14 @@
 ### Configuration
 * Add this code in config/app.php under `providers`: `Crazymeeks\AccountLocker\AccountLockerServiceProvider::class,`
 * Add this code in config/app.php under `aliases`: `'AccountLocker' => Crazymeeks\AccountLocker\Facade\AccountLocker::class,`
-* Add these fields in your `users` table:  
+* Add these fields in your `users` table and in `fillable` array of your `User model`:  
+``` 
      `Field name`                 `Data Type`                  `Default value`  
      `status`                        `int`                          `1`  
      `login_attempts`                `int`                          `0`  
      `lock_time_started`            `varchar(20)`                   `0`  
      `end_lock_time`                `varchar(20)`                   `0`  
+``` 
 * Publish the configuration: `php artisan vendor:publish`. This command will create file in config called `accountlocker.php`
 
 You can set your own field name in config/accountlocker.php
